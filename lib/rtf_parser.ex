@@ -1,6 +1,10 @@
 defmodule RtfParser do
   @moduledoc """
-  `RtfParser` is a package that can be used to parse a RTF document.
+  Parses an RTF document via a Rust NIF.
+
+  **This package is unmaintained.** There will be no further releases, bug
+  fixes, or security updates. Existing applications may keep calling
+  `parse/1` on `1.1.1`.
   """
   use Rustler, otp_app: :rtf_parser, crate: "rtfparser"
 

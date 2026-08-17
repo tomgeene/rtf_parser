@@ -212,15 +212,20 @@ If (1) is false, retire. If (1) is true and (2) is false, keep the code as a **p
 
 If both are true, do not "update the fork". Re-bind upstream.
 
-### Recommended default: retire
+### Decision: unmaintained, Hex retire later
 
-Suggested retirement, in order:
+Done in this change:
 
-1. Publish a Hex retirement (`mix hex.retire rtf_parser 1.1.1 other --message "Unmaintained. Use Pandoc/anydoc_ex for text, or depend on crates.io rtf-parser via your own NIF."`).
-2. Add an unmaintained banner to the README and archive the GitHub repo.
-3. Leave the source up; MIT allows anyone to fork if a need appears.
+1. Unmaintained banner on the README, plus matching notes in `mix.exs`, `@moduledoc`, and the changelog.
+2. Source stays up; MIT allows anyone to fork if a need appears.
 
-That is the honest signal. Silent 1.1.1 on Hex with a broken `\u` mapping is worse than a retired package.
+Deferred until the last consumer app is gone (Hex retirement warns on `mix deps.get` and fails `mix hex.audit` unless ignored):
+
+```text
+mix hex.retire rtf_parser 1.1.1 deprecated --message "Unmaintained. Use Pandoc/anydoc_ex for text extraction."
+```
+
+Repeat for earlier versions if you want the whole package marked retired on Hex. Archiving the GitHub repo is optional and does not break Hex or git dependencies.
 
 ---
 

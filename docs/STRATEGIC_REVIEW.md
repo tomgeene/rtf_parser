@@ -2,7 +2,7 @@
 
 **Date:** 2026-08-17
 **Scope:** library health, correctness, packaging, alternatives, and whether to keep maintaining it
-**Recommendation:** retire the public Hex package unless you still need structured RTF in production. If you do, stop maintaining a parser fork and wrap upstream `rtf-parser` instead.
+**Decision (2026-08-17):** the project is **unmaintained**. The remaining consumer app is itself retiring soon and can keep using `1.1.1`. Hex retirement of published versions can wait until that app is gone, so its CI is not forced to ignore retirement warnings.
 
 This review is based on the current `main` tree (v1.1.1), Hex/GitHub telemetry, and a comparison with [d0rianb/rtf-parser](https://github.com/d0rianb/rtf-parser) 0.4.3 (released 2026-06-11).
 
@@ -298,6 +298,4 @@ This library solved a real problem in 2024: Elixir had no convenient RTF AST. Th
 
 Upstream `rtf-parser` is still small (17 GitHub stars) but it is the living parser. This repo is a stale snapshot with a wrong `\u` mapping, broken group inheritance, no precompiled NIF, and no users asking for releases.
 
-**Recommendation:** retire `rtf_parser` on Hex unless you still need the AST in a product you run. If you do, rebuild as a thin, precompiled binding to `rtf-parser` 0.4.3. Do not invest in evolving the vendored lexer.
-
-If you want the rebuild, treat this document as the spec and implement only the P0/P1 rows.
+**Decision:** mark the repository unmaintained and leave `1.1.1` installable. Do not rebuild the NIF or evolve the vendored lexer. Optionally run `mix hex.retire` on published versions after the last consumer app is gone.

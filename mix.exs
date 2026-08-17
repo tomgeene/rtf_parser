@@ -32,7 +32,7 @@ defmodule RtfParser.MixProject do
 
   defp description do
     """
-    Library for converting RTF to plain text using Rust NIF.
+    UNMAINTAINED. RTF parser via a Rust NIF. No further releases.
     """
   end
 
